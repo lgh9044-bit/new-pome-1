@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공리적 시학: 3차원 궤적 시각화</title>
+    <!-- Plotly.js 라이브러리 로드 -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background-color: #121212; /* 심미성을 위한 다크 모드 배경 */
+            color: white;
+            font-family: 'Pretendard', sans-serif;
+        }
+        #plot-container { 
+            width: 100vw; 
+            height: 100vh; 
+        }
+    </style>
+</head>
+<body>
+    <div id="plot-container"></div>
+
+    <script>
+        // 네가 추출한 x, y, z 데이터 세팅
+        const x_vals = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+        const y_vals = [0, 1, 10, 9, 5, 3, 2, 0, 8, 6, 5, 7, 7, 7];
+        // 무한대로 발산하는 z값은 시각화를 위해 15, 14로 스케일링, 고원 구간은 9로 고정
+        const z_vals = [0, 1, 15, 14, 5, 2, 1, 0, 12, 8, 6, 9, 9, 9]; 
+        
+        // 각 좌표에 마우스를 올렸을 때 뜰 비평적 주석들
+        const annotations = [
+            "x=1: 공리1 완벽한 타당 (기저)", 
+            "x=2: 질감 부여 (공리1')", 
+            "x=3: 제1차 특이점 (논리적 모순/파국)",
+            "x=4: 모순의 지속 (z값 발산)", 
+            "x=5: 전이 및 회귀 시작", 
+            "x=6: 정리2 도출", 
+            "x=7: 논리적 추론 이어짐",
+            "x=8: 평면 복귀 (완벽한 무의 상태)", 
+            "x=9: 제2차 특이점 (순환 논리 발생)", 
+            "x=10: 정리3 도출",
+            "x=11: 새로운 공리 (사랑은 짐이다)", 
+            "x=12: 정동의 고원 진입 (무작위 분포)",
+            "x=13: 고원 지속 (무거운 바다)", 
+            "x=14: 고원 종료 (과거의 타자화)"
+        ];
+
+        // 3D 궤적 트레이스 설정
+        const trace = {
+            x: x_vals, 
+            y: y_vals, 
+            z: z_vals,
+            mode: 'lines+markers+text',
+            marker: {
+                size: 8,
+                color: z_vals, // z값(정동의 깊이)에 따라 색상이 뜨겁게 변함
+                colorscale: 'Plasma', // 붉고 보랏빛이 도는 플라즈마 컬러
+                opacity: 0.9
+            },
+            line: { 
+                width: 5, 
+                color: '#ffffff',
+                opacity: 0.5
+            },
+            text: annotations,
+            textposition: 'top right',
+            textFont: {
+                color: '#aaaaaa',
+                size: 10
+            },
+            type: 'scatter3d',
+            hovertemplate: 
+                '<b>선형 배열(x)</b>: %{x}<br>' +
+                '<b>논리적 난이도(y)</b>: %{y}<br>' +
+                '<b>정동의 깊이(z)</b>: %{z}<br>' +
+                '<br><i>%{text}</i><extra></extra>'
+        };
+
+        // 3D 공간 레이아웃 및 카메라 세팅
+        const layout = {
+            title: {
+                text: '<b>공리적 시학 (Axiomatic Poetics)</b><br><span style="font-size:14px; color:#cccccc;">김언 텍스트의 3차원 이데아 궤적 역추적 모형</span>',
+                font: { size: 24, color: '#ffffff' },
+                y: 0.95
+            },
+            paper_bgcolor: '#121212',
+            scene: {
+                xaxis: { 
+                    title: 'x: 시어의 배열', 
+                    gridcolor: '#333333', 
+                    zerolinecolor: '#555555' 
+                },
+                yaxis: { 
+                    title: 'y: 논리적 파열', 
+                    gridcolor: '#333333', 
+                    zerolinecolor: '#555555' 
+                },
+                zaxis: { 
+                    title: 'z: 정동의 깊이', 
+                    gridcolor: '#333333', 
+                    zerolinecolor: '#555555' 
+                },
+                camera: {
+                    // 처음 로딩될 때의 카메라 각도 (입체감이 잘 보이도록 세팅)
+                    eye: {x: 1.5, y: 1.5, z: 1.2}
+                }
+            },
+            margin: { l: 0, r: 0, b: 0, t: 80 }
+        };
+
+        // 렌더링
+        Plotly.newPlot('plot-container', [trace], layout, {responsive: true});
+    </script>
+</body>
+</html>
